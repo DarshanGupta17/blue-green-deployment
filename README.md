@@ -14,6 +14,12 @@ Interactive learning tool that runs **real** blue-green deployments with FastAPI
 
 Failed health checks never switch Nginx; production stays on the last healthy instance.
 
+## Video Demo
+
+https://github.com/user-attachments/assets/1267034c-a5c3-48fa-9a19-dd9f73a64460
+
+
+
 ## Prerequisites
 
 - Docker Desktop (or Docker Engine) with Compose v2
