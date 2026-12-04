@@ -1,0 +1,44 @@
+services:
+  controller:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bg-controller
+    environment:
+      DEPLOYMENTS_DIR: /app/deployments
+      DOCKER_NETWORK: bg-visualizer-net
+      APP_INSTANCE_IMAGE: bg-app-instance:latest
+      APP_BUILD_CONTEXT: /app/app-instance
+      NGINX_CONTAINER: bg-nginx
+      NGINX_UPSTREAM_PATH: /nginx/active-upstream.conf
+      CONTROLLER_URL: http://controller:8080
+      NGINX_INTERNAL_URL: http://nginx/api/data
+      MONITOR_SECONDS: "30"
+      HEALTH_INTERVAL_SEC: "3"
+      HEALTH_MAX_ATTEMPTS: "3"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./deployments:/app/deployments
+      - ./nginx:/nginx
+    ports:
+      - "8080:8080"
+    networks:
+      - bg-visualizer-net
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: bg-nginx
+    depends_on:
+      - controller
+    ports:
+      - "8081:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/active-upstream.conf:/etc/nginx/conf.d/active-upstream.conf
+    networks:
+      - bg-visualizer-net
+
+networks:
+  bg-visualizer-net:
+    name: bg-visualizer-net
+    driver: bridge

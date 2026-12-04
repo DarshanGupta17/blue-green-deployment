@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue-Green Deployment Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css" />
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Blue-Green Deployment</h1>
+      </div>
+      <div class="deploy-progress" id="deployProgress" hidden>
+        <span class="progress-label" id="progressLabel">Idle</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="monitor-pill" id="monitorPill" hidden>
+        <span>Monitor</span>
+        <strong id="monitorCount">0s</strong>
+      </div>
+    </header>
+
+    <main class="columns">
+      <section class="panel panel-left">
+        <div class="panel-head">
+          <h2>Application Source</h2>
+          <span class="unsaved" id="unsavedBadge" hidden>Unsaved</span>
+        </div>
+        <div class="editor-wrap">
+          <textarea id="codeEditor"></textarea>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-ghost" id="resetBtn">Reset</button>
+          <button type="button" class="btn btn-outline" id="rollbackBtn" disabled>Rollback</button>
+          <button type="button" class="btn btn-danger" id="restartBtn">Restart</button>
+          <button type="button" class="btn btn-primary" id="deployBtn">Deploy Changes</button>
+        </div>
+        <p class="status-line" id="deployStatus"></p>
+      </section>
+
+      <section class="panel panel-middle">
+        <div class="instances-section">
+          <div class="panel-head">
+            <h2>Running Instances</h2>
+          </div>
+          <div class="instances-grid" id="instancesGrid"></div>
+        </div>
+        <div class="logs-section">
+          <div class="panel-head logs-head">
+            <h2>Instance Logs</h2>
+            <select id="logFilter" class="select-pill">
+              <option value="all">All instances</option>
+            </select>
+          </div>
+          <div class="log-stream" id="logStream"></div>
+        </div>
+      </section>
+
+      <section class="panel panel-right">
+        <div class="panel-head">
+          <h2>Client Simulator</h2>
+        </div>
+        <div class="client-card">
+          <div class="client-row">
+            <span>Connection</span>
+            <span class="badge badge-ok" id="clientConn">Ready</span>
+          </div>
+          <div class="route-visual">
+            <div class="env-chip chip-blue" id="chipBlue">Blue</div>
+            <div class="route-line" id="routeLine">
+              <span class="route-dot" id="routeDot"></span>
+            </div>
+            <div class="env-chip chip-green" id="chipGreen">Green</div>
+          </div>
+          <div class="client-meta">
+            <div><span>Instance</span><strong id="clientInstance">—</strong></div>
+            <div><span>Version</span><strong id="clientVersion">—</strong></div>
+            <div><span>Environment</span><strong id="clientEnv">—</strong></div>
+            <div><span>HTTP</span><strong id="clientStatus">—</strong></div>
+            <div><span>Latency</span><strong id="clientLatency">—</strong></div>
+          </div>
+          <div class="client-actions">
+            <button type="button" class="btn btn-primary" id="sendBtn">Send Request</button>
+            <label class="toggle-pill">
+              <input type="checkbox" id="autoRequest" />
+              <span>Auto (2.5s)</span>
+            </label>
+          </div>
+          <pre class="response-box" id="responseBox">{}</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="confirmDialog" class="dialog">
+    <p id="confirmText"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+      <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+  <script src="/assets/script.js"></script>
+</body>
+</html>

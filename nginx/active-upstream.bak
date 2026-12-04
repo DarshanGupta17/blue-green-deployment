@@ -1,0 +1,3 @@
+upstream application {
+    server bg-inst-green-002:8000;
+}

@@ -1,0 +1,7 @@
+deployments/*
+!deployments/.gitkeep
+.git
+**/__pycache__
+**/*.pyc
+.env
+spotify-DESIGN.md

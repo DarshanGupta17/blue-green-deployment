@@ -1,0 +1,7 @@
+deployments/*
+!deployments/.gitkeep
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
